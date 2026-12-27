@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群智中枢 Community OS 使用说明与解决方案</title>
+<link rel="icon" href="./mark.svg">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:2rem}
+body{margin:0;color:#1d1d1f;font:1rem/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#005ebf;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid #0071df;outline-offset:4px}
+header{border-bottom:1px solid #e5e5ea}
+.bar,.wrap{margin:auto;width:min(67rem,89%)}
+.bar,.brand{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.bar{height:4.5rem}
+.brand{font-weight:670;font-size:1.125rem}
+.brand span{font-weight:460;color:#64646a;font-size:.9rem}
+.go{display:inline-flex;background:#0867cb;color:white;font-size:.9375rem;padding:.38rem 1.08rem;border-radius:2rem;align-items:center}
+.go:hover{background:#0059b5;text-decoration:none}
+.wrap{display:grid;grid-template-columns:13rem minmax(0,46rem);justify-content:space-between;gap:4rem;padding:4rem 0 5rem}
+nav{position:sticky;top:2rem;align-self:start;display:grid;gap:.75rem;border-left:1px solid #dbdce1;padding-left:1.3rem}
+nav a{font-size:.94rem;color:#43454c}
+nav strong{font-size:.9rem;color:#74767c;margin-bottom:.5rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;line-height:1.24;margin:.6rem 0 1rem;font-weight:700}
+.eyebrow{font-size:.94rem;color:#065cb0;font-weight:600}
+.lead{font-size:1.15rem;color:#474951;line-height:1.85}
+section{margin-top:2.4rem;border-top:1px solid #e1e3e7;padding-top:2rem}
+h2{font-size:1.55rem;line-height:1.45;letter-spacing:-.02em;margin-bottom:1rem}
+h3{font-size:1.08rem;line-height:1.6;margin:1.3rem 0 .2rem}
+p{margin-top:.65rem}
+.note{color:#5d616a;font-size:.9375rem}
+dl{margin:1.5rem 0}
+dl>div{display:grid;grid-template-columns:7.4rem 1fr;gap:1rem;margin:0 0 1.1rem}
+dt{font-weight:650}
+dd{margin:0;color:#383b44}
+.answer{background:#f2f7fc;padding:1.1rem 1.4rem;border-radius:12px;color:#183855;line-height:1.7}
+.answer strong{font-size:1.13rem;display:block;margin-bottom:.3rem}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+pre{padding:.85rem 1.2rem;background:#f5f6f8;border-radius:.6rem;white-space:pre-wrap}
+footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.94rem;border-top:1px solid #ddd;margin-top:3rem;padding-top:1.4rem}
+@media(max-width:850px){.wrap{display:block;padding:1.6rem 0 3rem}nav{position:static;display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;padding:0 0 1rem;margin-bottom:1.65rem;border:0;border-bottom:1px solid #eee}nav strong{display:none}.brand span{display:none}.bar{height:4rem}dl>div{display:block}dt{margin-bottom:.18rem}.lead{font-size:1.045rem}.go{font-size:.9rem}.answer{padding:1rem}section{margin-top:1.7rem;padding-top:1.6rem}h2{font-size:1.36rem}}
+@media print{.bar,.wrap{width:100%}.wrap{display:block;padding-top:1rem}nav,footer,.go{display:none}body{font-size:11pt}section{margin-top:1rem;padding-top:1rem}h1{font-size:24pt}h2,h3{break-after:avoid}dl>div,.answer,pre{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><div class="brand"><img src="./mark.svg" width="30" height="30" alt="">群智中枢 <span>Community OS</span></div><a class="go" href="./?view=overview&amp;sample=1">打开示例工作台</a></div></header>
+<div class="wrap">
+<nav aria-label="文档目录"><strong>文档目录</strong><a href="#case">待办判断规则</a><a href="#use">在线操作流程</a><a href="#data">导入自己的数据</a><a href="#deploy">运行与部署</a><a href="#model">模型与密钥</a></nav>
+<main>
+<div class="eyebrow">社群运营工作台</div>
+<h1>群智中枢使用说明</h1>
+<p class="lead">同一场活动里，实习生想知道通知怎么写，负责人要确认活动名额。群智中枢把常见问题交给答疑库，把影响交付的决定放到负责人面前，并将进度、卡点和下一步整理成日报与周报。</p>
+<section id="case">
+<h2>哪些事需要负责人处理？</h2>
+<p>打开<a href="./?view=overview&amp;sample=1">示例工作台</a>，以 2026 年 12 月 23 日为例。当天有 11 条群消息，其中 5 条是提问。系统结合答疑库与任务状态，分别处理三类情况。</p>
+<dl>
+<div><dt>有标准答复</dt><dd>“活动通知怎么发？”等 4 条提问已有可用流程。组员可查看答复草稿，这些问题不占用负责人待办，也不会被自动记为已解决。</dd></div>
+<div><dt>需要核实</dt><dd>“成员私聊问退款怎么回？”在这组数据中没有可直接采用的答复。负责人需要先确认退款规则，再由运营人员回复。</dd></div>
+<div><dt>多人遇到同一个问题</dt><dd>体验名额和参与条件还没确定，影响了小杨的活动方案、小刘的报名信息和小孙的提醒文案。三项任务关联同一个卡点，负责人只需协调一次。</dd></div>
+</dl>
+<div class="answer"><strong>负责人待办共 4 件</strong>3 个未结卡点，加上 1 条需要人工确认的退款提问。另有 4 条问题可由答疑库提供答复。</div>
+<p class="note">以上为公开版初始示例。草稿、已回复和已解决分别记录。操作过示例后，数字会随当前浏览器中的记录变化。</p>
+</section>
+<section id="use">
+<h2>从一条群消息到一份运营日报</h2>
+<h3><a href="./?view=overview&amp;sample=1">今日概览</a></h3>
+<p>在负责人视角查看需要协调的事情。展开“答疑库可答”，选择“查看答复”核对草稿。切换到组员视角，选择成员查看个人任务和相关卡点。</p>
+<h3><a href="./?view=tasks&amp;sample=1">任务进度</a>、<a href="./?view=blockers&amp;sample=1">卡点与待办</a></h3>
+<p>核对任务由谁负责、进展到哪一步。以体验活动为例，找到待确认的名额和参与条件，查看受影响的任务，确定需要谁协调。实际解决后再更新卡点状态。</p>
+<h3><a href="./?view=qa&amp;sample=1">群聊答疑</a></h3>
+<p>对照活动通知和退款两条问题。查看标准答案和适用条件，核对后再回复。确实影响任务推进的情况可以转为卡点跟进。</p>
+<h3><a href="./?view=report&amp;sample=1">AI 简报</a></h3>
+<p>选择“运营日报”和示例日期，核对 9 项有更新的任务，其中 4 项已完成，5 项逾期。点击“查看依据”追溯记录，再用“编辑简报”补充结论，复制或导出。切换到“运营周报”可查看一周进展。</p>
+</section>
+<section id="data">
+<h2>如何换成自己的数据？</h2>
+<p><a href="./?view=overview">进入独立工作区</a>，打开“数据接入”，选择已脱敏的 JSON 或 CSV 文件。可导入成员、任务、进度、卡点、群聊和答疑库。先核对预览中的人员、任务对应关系和日期，再确认导入。</p>
+<p>示例和独立工作区分开保存。数据保存在当前浏览器，清除站点数据会影响本地记录。角色切换只用于体验不同视角，公开版不提供跨设备协作，也不会直接读取微信群或向微信发送消息。</p>
+</section>
+<section id="deploy">
+<h2>运行与部署</h2>
+<p><b>在线体验</b>　用浏览器打开<a href="./?view=overview&amp;sample=1">公开版示例</a>即可。要从头查看示例，可在新的无痕窗口中打开。</p>
+<p><b>本地运行</b>　解压源码包，在含有 <code>index.html</code> 的目录打开终端。如果已安装 Python 3，执行下列命令并保持终端开启。</p>
+<pre><code>python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
+<p>用浏览器访问 <code>http://127.0.0.1:8080/?view=overview&amp;sample=1</code>。演示完成后，在终端按 <code>Ctrl+C</code> 停止本地服务。</p>
+<p><b>静态部署</b>　将 <code>index.html</code> 与同目录的 CSS、SVG 和 WebP 文件一起放在静态站点根目录，保留相对路径。访问站点时添加 <code>?view=overview&amp;sample=1</code> 进入示例。无需编译或安装数据库。</p>
+</section>
+<section id="model">
+<h2>所用模型与密钥配置</h2>
+<p>本次公开版调整由 OpenAI Codex（GPT-6）辅助开发。工作台默认使用本地规则引擎 <code>rule-engine-v1</code>、答疑库检索和简报模板处理示例和导入数据。</p>
+<p>公开版运行时不调用在线大模型，无需配置 API Key、环境变量或模型账号。</p>
+</section>
+<footer><a href="#top">回到文档顶部</a><a href="./?view=overview&amp;sample=1">打开示例工作台</a></footer>
+</main></div></body></html>
